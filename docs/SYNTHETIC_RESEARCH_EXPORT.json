@@ -1,0 +1,807 @@
+{
+  "schemaVersion": "small-steps-analysis-v1",
+  "synthetic": true,
+  "deviceSyncCoverage": "unknown_to_server",
+  "ai_attempts": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "requestId": "3c2c42cfe547b10939e45a59c845ca6b209b07c6007995747e1013b7b53d9cae",
+      "operation": "refine",
+      "status": "complete",
+      "requestedAt": "2026-11-08T11:09:04.070001+00:00",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "proposalId": "a409bd7b4fa0b2b5611c3904790623b131727e148a12b62ee53e6f4e46b6f787",
+      "taskVersion": 1,
+      "provider": "mock",
+      "model": "scripted-demo-v1",
+      "promptVersion": "small-steps-agents-v3",
+      "taskSupportVersion": "small-steps-task-support-v2",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "language": "en",
+      "languageVersion": "small-steps-en-ja-v1"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "requestId": "020d4645e6ca722fb3b08a5578b0eb58958298bc9ce22c8ce3657a9985a4c09f",
+      "operation": "chat",
+      "status": "failed",
+      "requestedAt": "2026-11-08T11:09:04.107092+00:00",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "proposalId": null,
+      "taskVersion": null,
+      "provider": "mock",
+      "model": "scripted-demo-v1",
+      "promptVersion": "small-steps-agents-v3",
+      "taskSupportVersion": "small-steps-task-support-v2",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "language": "en",
+      "languageVersion": "small-steps-en-ja-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "requestId": "33c743953d1d2edd3a665cb3acaa6d0025e55af708e5c7f238baab3554a5e353",
+      "operation": "refine",
+      "status": "complete",
+      "requestedAt": "2026-11-08T11:09:04.256932+00:00",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "proposalId": "f2a9579fbf4d24012258d8e01edebb97a39e79da10291304d49c59e22e901416",
+      "taskVersion": 1,
+      "provider": "mock",
+      "model": "scripted-demo-v1",
+      "promptVersion": "small-steps-agents-v3",
+      "taskSupportVersion": "small-steps-task-support-v2",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "language": "en",
+      "languageVersion": "small-steps-en-ja-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "requestId": "076ff64c90b05de1005d9d48bd576af7e06b93c1368ae862a8f9ceef87b36348",
+      "operation": "chat",
+      "status": "failed",
+      "requestedAt": "2026-11-08T11:09:04.287007+00:00",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "proposalId": null,
+      "taskVersion": null,
+      "provider": "mock",
+      "model": "scripted-demo-v1",
+      "promptVersion": "small-steps-agents-v3",
+      "taskSupportVersion": "small-steps-task-support-v2",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "language": "en",
+      "languageVersion": "small-steps-en-ja-v1"
+    }
+  ],
+  "check_in_offers": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "windowId": "baseline",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "receivedAt": "2026-11-08T11:08:33+00:00"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "windowId": "baseline",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "receivedAt": "2026-11-08T11:08:33+00:00"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "windowId": "baseline",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "receivedAt": "2026-11-08T11:08:33+00:00"
+    }
+  ],
+  "check_in_windows": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "id": "baseline",
+      "opensAt": "2026-11-08T11:08:03+00:00",
+      "closesAt": "2026-11-08T11:09:03+00:00",
+      "syncUntil": "2026-11-08T11:10:03+00:00",
+      "offeredAt": "2026-11-08T11:08:33+00:00",
+      "status": "completed",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "id": "week-1",
+      "opensAt": "2026-11-08T11:16:03+00:00",
+      "closesAt": "2026-11-08T11:17:03+00:00",
+      "syncUntil": "2026-11-08T11:18:03+00:00",
+      "offeredAt": null,
+      "status": "missed",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "id": "week-2",
+      "opensAt": "2026-11-08T11:23:03+00:00",
+      "closesAt": "2026-11-08T11:24:03+00:00",
+      "syncUntil": "2026-11-08T11:25:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "id": "week-3",
+      "opensAt": "2026-11-08T11:30:03+00:00",
+      "closesAt": "2026-11-08T11:31:03+00:00",
+      "syncUntil": "2026-11-08T11:32:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "id": "final",
+      "opensAt": "2026-11-08T11:37:03+00:00",
+      "closesAt": "2026-11-08T11:38:03+00:00",
+      "syncUntil": "2026-11-08T11:39:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "id": "baseline",
+      "opensAt": "2026-11-08T11:08:03+00:00",
+      "closesAt": "2026-11-08T11:09:03+00:00",
+      "syncUntil": "2026-11-08T11:10:03+00:00",
+      "offeredAt": "2026-11-08T11:08:33+00:00",
+      "status": "skipped",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "id": "week-1",
+      "opensAt": "2026-11-08T11:16:03+00:00",
+      "closesAt": "2026-11-08T11:17:03+00:00",
+      "syncUntil": "2026-11-08T11:18:03+00:00",
+      "offeredAt": null,
+      "status": "missed",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "id": "week-2",
+      "opensAt": "2026-11-08T11:23:03+00:00",
+      "closesAt": "2026-11-08T11:24:03+00:00",
+      "syncUntil": "2026-11-08T11:25:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "id": "week-3",
+      "opensAt": "2026-11-08T11:30:03+00:00",
+      "closesAt": "2026-11-08T11:31:03+00:00",
+      "syncUntil": "2026-11-08T11:32:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "id": "final",
+      "opensAt": "2026-11-08T11:37:03+00:00",
+      "closesAt": "2026-11-08T11:38:03+00:00",
+      "syncUntil": "2026-11-08T11:39:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "id": "baseline",
+      "opensAt": "2026-11-08T11:08:03+00:00",
+      "closesAt": "2026-11-08T11:09:03+00:00",
+      "syncUntil": "2026-11-08T11:10:03+00:00",
+      "offeredAt": "2026-11-08T11:08:33+00:00",
+      "status": "completed",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "id": "week-1",
+      "opensAt": "2026-11-08T11:16:03+00:00",
+      "closesAt": "2026-11-08T11:17:03+00:00",
+      "syncUntil": "2026-11-08T11:18:03+00:00",
+      "offeredAt": null,
+      "status": "missed",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "id": "week-2",
+      "opensAt": "2026-11-08T11:23:03+00:00",
+      "closesAt": "2026-11-08T11:24:03+00:00",
+      "syncUntil": "2026-11-08T11:25:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "id": "week-3",
+      "opensAt": "2026-11-08T11:30:03+00:00",
+      "closesAt": "2026-11-08T11:31:03+00:00",
+      "syncUntil": "2026-11-08T11:32:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "id": "final",
+      "opensAt": "2026-11-08T11:37:03+00:00",
+      "closesAt": "2026-11-08T11:38:03+00:00",
+      "syncUntil": "2026-11-08T11:39:03+00:00",
+      "offeredAt": null,
+      "status": "upcoming",
+      "instrumentVersion": "synthetic-study-v1",
+      "protocolVersion": "synthetic-rehearsal-v1"
+    }
+  ],
+  "check_ins": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "windowId": "baseline",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "receivedAt": "2026-11-08T11:09:13+00:00",
+      "decision": "completed",
+      "answers": {
+        "burden": "declined",
+        "self_control": "medium"
+      },
+      "instrumentVersion": "synthetic-study-v1",
+      "language": "ja",
+      "occurredAt": "2026-11-08T11:08:33Z",
+      "offsetMinutes": 540
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "windowId": "baseline",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "receivedAt": "2026-11-08T11:09:13+00:00",
+      "decision": "skipped",
+      "answers": {},
+      "instrumentVersion": "synthetic-study-v1",
+      "language": "ja",
+      "occurredAt": "2026-11-08T11:08:33Z",
+      "offsetMinutes": 540
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "windowId": "baseline",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "receivedAt": "2026-11-08T11:09:13+00:00",
+      "decision": "completed",
+      "answers": {
+        "burden": "declined",
+        "self_control": "medium"
+      },
+      "instrumentVersion": "synthetic-study-v1",
+      "language": "ja",
+      "occurredAt": "2026-11-08T11:08:33Z",
+      "offsetMinutes": 540
+    }
+  ],
+  "participants": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "condition": "selfAgent",
+      "consentVersion": "demo-consent-v1",
+      "consentAt": "2026-11-08T11:09:03.979295Z"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "condition": "friendAgent",
+      "consentVersion": "demo-consent-v1",
+      "consentAt": "2026-11-08T11:09:04.178271Z"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "condition": "standardControl",
+      "consentVersion": "demo-consent-v1",
+      "consentAt": "2026-11-08T11:09:04.350672Z"
+    }
+  ],
+  "quality_flags": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "kind": "client_clock_ahead",
+      "eventId": "6f1dde870080c3a8736363834e1ab1b5c2895a891a7bc5fcd00b72ab40963657"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "kind": "client_clock_ahead",
+      "eventId": "d5b37f637c417816b9263793f2e6953217535c20f7e2e1cd85292c0e16b220ef"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "kind": "client_clock_ahead",
+      "eventId": "00c20d7390a8890bbd83a51f27f79cbeedb6352ddd7c789432c45c0c5bae5791"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "kind": "client_clock_ahead",
+      "eventId": "1968e3373e562cc800e7aa674c272421e088893b1af0019a0a2c9cb4c4a8124c"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "kind": "client_clock_ahead",
+      "eventId": "9aa770dbf0a46b7a6ba97a8e7e3729b59254b01706a14c70f1e4e7267b916303"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "kind": "client_clock_ahead",
+      "eventId": "1ae76c95a206639b557295ac590bc1ab6862894cea500a1c7f7df7c50c9631b3"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "kind": "client_clock_ahead",
+      "eventId": "d0825d25751fdff9b8b5b0bff7acd09307a99b5f4d096907ccfd9f7669a2a801"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "kind": "client_clock_ahead",
+      "eventId": "f63bf1392e6d24a022dc41129cb234030ece2a0564f30ef08b72f73f647d2937"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "kind": "client_clock_ahead",
+      "eventId": "620579570c0ba7f8e1b8a18c4f5535be2f4a4f05e58580c91b77a897f34f27db"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "kind": "client_clock_ahead",
+      "eventId": "c55aef05f5b5635a33ca19fa0acf25ed8578a6604d6e4010b8b60512e08336c7"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "kind": "client_clock_ahead",
+      "eventId": "ceb97d680f934d0c7c8523024b2595a93f9acbe15aa64dbe8d105c51ac32e4dc"
+    }
+  ],
+  "support_interactions": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "proposalId": "a409bd7b4fa0b2b5611c3904790623b131727e148a12b62ee53e6f4e46b6f787",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "originalVersion": 1,
+      "appliedVersion": 2,
+      "origin": "user_requested",
+      "mode": "correction",
+      "generatedAt": "2026-11-08T11:09:04.077025Z",
+      "acceptedAt": "2026-11-08T11:09:04.090551Z",
+      "rejectedAt": null,
+      "status": "accepted",
+      "editedBeforeAcceptance": true
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "proposalId": "f2a9579fbf4d24012258d8e01edebb97a39e79da10291304d49c59e22e901416",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "originalVersion": 1,
+      "appliedVersion": 2,
+      "origin": "user_requested",
+      "mode": "correction",
+      "generatedAt": "2026-11-08T11:09:04.260941Z",
+      "acceptedAt": "2026-11-08T11:09:04.271971Z",
+      "rejectedAt": null,
+      "status": "accepted",
+      "editedBeforeAcceptance": true
+    }
+  ],
+  "task_events": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "eventId": "6f1dde870080c3a8736363834e1ab1b5c2895a891a7bc5fcd00b72ab40963657",
+      "kind": "task_recovery",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "taskVersion": 3,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.147180Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": "reschedule"
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "eventId": "d5b37f637c417816b9263793f2e6953217535c20f7e2e1cd85292c0e16b220ef",
+      "kind": "task_started",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "taskVersion": 4,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.148181Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "eventId": "00c20d7390a8890bbd83a51f27f79cbeedb6352ddd7c789432c45c0c5bae5791",
+      "kind": "self_reported_completion",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "taskVersion": 5,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.149181Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "eventId": "1968e3373e562cc800e7aa674c272421e088893b1af0019a0a2c9cb4c4a8124c",
+      "kind": "suggestion_displayed",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "taskVersion": 1,
+      "proposalId": "a409bd7b4fa0b2b5611c3904790623b131727e148a12b62ee53e6f4e46b6f787",
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.151691Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "eventId": "9aa770dbf0a46b7a6ba97a8e7e3729b59254b01706a14c70f1e4e7267b916303",
+      "kind": "task_recovery",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "taskVersion": 3,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.321091Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": "reschedule"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "eventId": "1ae76c95a206639b557295ac590bc1ab6862894cea500a1c7f7df7c50c9631b3",
+      "kind": "task_started",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "taskVersion": 4,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.323102Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "eventId": "d0825d25751fdff9b8b5b0bff7acd09307a99b5f4d096907ccfd9f7669a2a801",
+      "kind": "self_reported_completion",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "taskVersion": 5,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.324100Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "eventId": "f63bf1392e6d24a022dc41129cb234030ece2a0564f30ef08b72f73f647d2937",
+      "kind": "suggestion_displayed",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "taskVersion": 1,
+      "proposalId": "f2a9579fbf4d24012258d8e01edebb97a39e79da10291304d49c59e22e901416",
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.325104Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "eventId": "620579570c0ba7f8e1b8a18c4f5535be2f4a4f05e58580c91b77a897f34f27db",
+      "kind": "task_recovery",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "taskVersion": 2,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.459957Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": "reschedule"
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "eventId": "c55aef05f5b5635a33ca19fa0acf25ed8578a6604d6e4010b8b60512e08336c7",
+      "kind": "task_started",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "taskVersion": 3,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.461471Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "eventId": "ceb97d680f934d0c7c8523024b2595a93f9acbe15aa64dbe8d105c51ac32e4dc",
+      "kind": "self_reported_completion",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "taskVersion": 4,
+      "proposalId": null,
+      "source": "client_report",
+      "occurredAt": "2026-11-08T11:18:03Z",
+      "offsetMinutes": 540,
+      "receivedAt": "2026-11-08T11:09:04.462468Z",
+      "protocolVersion": "demo-v2",
+      "recoveryAction": null
+    }
+  ],
+  "task_revisions": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "version": 1,
+      "action": "task_created",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.056977Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:19:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "version": 2,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.091056Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:19:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "version": 3,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.120609Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "version": 4,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.129642Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": "2026-11-08T11:18:03Z",
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "taskId": "ca75d5bc1ada14aff1d19d748bcfbbccd6635bc2a2ec879d71b8beef0d16c731",
+      "version": 5,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.137162Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": "2026-11-08T11:18:03Z",
+      "completedAt": "2026-11-08T11:09:04.136164Z",
+      "paused": false,
+      "done": true,
+      "deleted": false
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "version": 1,
+      "action": "task_created",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.247411Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:19:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "version": 2,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.271971Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:19:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "version": 3,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.299028Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "version": 4,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.306548Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": "2026-11-08T11:18:03Z",
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "taskId": "ca114e6f2548e0a02c08318ea41c5919216350f2419dc07891d1e29b30264caf",
+      "version": 5,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.313586Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": "2026-11-08T11:18:03Z",
+      "completedAt": "2026-11-08T11:09:04.312579Z",
+      "paused": false,
+      "done": true,
+      "deleted": false
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "version": 1,
+      "action": "task_created",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.425373Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:19:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "version": 2,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.437406Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": null,
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "version": 3,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.444436Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": "2026-11-08T11:18:03Z",
+      "completedAt": null,
+      "paused": false,
+      "done": false,
+      "deleted": false
+    },
+    {
+      "participantId": "e68925210a9157d084ef079fc22fb3a33fe5ac8abb4ca269747bb1c044956514",
+      "taskId": "ed673aa14e8dd1806cc6f0bfba219fb5080d6b6a0067889bd0c9873d90daac06",
+      "version": 4,
+      "action": "task_updated",
+      "source": "server",
+      "receivedAt": "2026-11-08T11:09:04.451951Z",
+      "protocolVersion": "synthetic-rehearsal-v1",
+      "plannedStart": "2026-11-08T11:21:03Z",
+      "due": null,
+      "firstStartedAt": "2026-11-08T11:18:03Z",
+      "completedAt": "2026-11-08T11:09:04.450943Z",
+      "paused": false,
+      "done": true,
+      "deleted": false
+    }
+  ],
+  "technical_failures": [
+    {
+      "participantId": "57fe745061487d08dbc8f261cb3431f8621903c5195206ec1d86cd9d420d2275",
+      "requestId": "020d4645e6ca722fb3b08a5578b0eb58958298bc9ce22c8ce3657a9985a4c09f",
+      "category": "ai_unavailable"
+    },
+    {
+      "participantId": "0b03b1d96194c7f534788fee3cd5fe833bd566729959d58dbe46a157201c62fa",
+      "requestId": "076ff64c90b05de1005d9d48bd576af7e06b93c1368ae862a8f9ceef87b36348",
+      "category": "ai_unavailable"
+    }
+  ]
+}

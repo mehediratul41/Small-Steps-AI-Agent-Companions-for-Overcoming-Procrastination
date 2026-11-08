@@ -518,6 +518,106 @@ class AppController extends Notifier<AppState> {
     };
   }
 
+  Future<Map<String, dynamic>> exportAnalysisData() async {
+    _assertSessionReady();
+    final api = _api!;
+    await _persistBackend();
+    final result = await api.analysisExport();
+    _requireStudyAccount(api);
+    return {
+      ...result,
+      'deviceSyncCoverage': 'current_device_only',
+      'devicePendingCounts': {
+        'events': state.events
+            .where((e) => !_acknowledgedEvents.contains(e.id))
+            .length,
+        'checkIns': pendingStudyResponse == null ? 0 : 1,
+      },
+    };
+  }
+
+  void _requireStudyAccount(ApiResearchRepository api) {
+    if (_api != api) {
+      throw const AppFailure(
+        'The connected account changed. Reopen this screen.',
+      );
+    }
+  }
+
+  Map<String, dynamic>? get pendingStudyResponse {
+    final key = _backendCacheKey;
+    if (key == null) return null;
+    final raw = ref.read(preferencesProvider).getString('$key.study');
+    return raw == null
+        ? null
+        : Map<String, dynamic>.from(jsonDecode(raw) as Map);
+  }
+
+  Future<Map<String, dynamic>> studySchedule() async {
+    _assertSessionReady();
+    final api = _api!;
+    final schedule = await api.studySchedule();
+    _requireStudyAccount(api);
+    return schedule;
+  }
+
+  Future<void> offerStudyWindow(String window, String protocol) async {
+    _assertSessionReady();
+    final api = _api!;
+    await api.offerStudyWindow(window, protocol);
+    _requireStudyAccount(api);
+  }
+
+  Future<void> submitStudyResponse(
+    String window,
+    String protocol,
+    Map<String, dynamic> body,
+  ) async {
+    _assertSessionReady();
+    if (pendingStudyResponse != null) {
+      throw const AppFailure('Sync the pending check-in first.');
+    }
+    final key = '$_backendCacheKey.study';
+    final preferences = ref.read(preferencesProvider);
+    if (!await preferences.setString(
+      key,
+      jsonEncode({
+        'window': window,
+        'protocol': protocol,
+        'body': {...body, 'protocolVersion': protocol},
+      }),
+    )) {
+      throw const AppFailure('Could not save this check-in on the device.');
+    }
+    if ('$_backendCacheKey.study' == key) await syncStudyResponse();
+  }
+
+  Future<void> syncStudyResponse() async {
+    _assertSessionReady();
+    final pending = pendingStudyResponse;
+    if (pending == null) return;
+    final api = _api!;
+    final key = '$_backendCacheKey.study';
+    final schedule = await api.studySchedule();
+    _requireStudyAccount(api);
+    if (schedule['protocolVersion'] != pending['protocol']) {
+      throw const AppFailure(
+        'The pending check-in belongs to another protocol version.',
+      );
+    }
+    await api.sendStudyResponse(
+      pending['window'] as String,
+      Map<String, dynamic>.from(pending['body'] as Map),
+    );
+    await ref.read(preferencesProvider).remove(key);
+  }
+
+  Future<void> discardStudyResponse() async {
+    _assertSessionReady();
+    final key = _backendCacheKey;
+    if (key != null) await ref.read(preferencesProvider).remove('$key.study');
+  }
+
   Future<void> eraseDevelopmentData() async {
     _assertSessionReady();
     final api = _api;
@@ -548,6 +648,7 @@ class AppController extends Notifier<AppState> {
       final prefs = ref.read(preferencesProvider);
       for (final key in [
         _backendCacheKey!,
+        '$_backendCacheKey.study',
         'small_steps.demo.reminders.v1.${Uri.encodeComponent(state.backendUrl ?? '')}/${Uri.encodeComponent(state.backendId!)}',
       ]) {
         try {
@@ -1293,6 +1394,7 @@ class AppController extends Notifier<AppState> {
         details: {
           'original': task.toJson(),
           'proposed': correction.toJson(),
+          'serverProposalId': _api?.proposalIds[task.id],
           'service': state.connected ? 'backend' : 'mock',
         },
       );

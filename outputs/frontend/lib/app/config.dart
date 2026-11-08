@@ -60,4 +60,6 @@ class AppConfig {
     defaultValue: 24,
   );
   static const baselineQuestions = <String>[];
+  static const studyRehearsalEnabled =
+      researcherDemo && bool.fromEnvironment('DEV_STUDY_REHEARSAL');
 }

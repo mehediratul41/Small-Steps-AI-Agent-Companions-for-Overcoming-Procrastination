@@ -1,8 +1,10 @@
 """Temporary mock-AI HTTP fixture. Never loads .env or existing account data."""
 
+import argparse
 import json
 import sys
 import tempfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import uvicorn
@@ -20,6 +22,9 @@ from app.main import create_app  # noqa: E402
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--study", action="store_true", help="Enable synthetic study check-ins")
+    study = parser.parse_args().study
     folder = ROOT / ".tmp"
     folder.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="http-fixture-", dir=folder) as temporary:
@@ -28,6 +33,8 @@ def main():
                 _env_file=None,
                 ai_provider="mock",
                 database_url=database_url,
+                study_start=datetime.now(UTC) + timedelta(minutes=30) if study else None,
+                protocol_version="synthetic-device-v1" if study else "development-v1",
             )
             app = create_app(settings, MockProvider())
             accounts = {}

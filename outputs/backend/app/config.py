@@ -1,7 +1,10 @@
+from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from .study import StudyInstrument
 
 
 class Settings(BaseSettings):
@@ -17,9 +20,20 @@ class Settings(BaseSettings):
     account_enrollment: bool = True
     token_ttl_days: int = 7
     ai_requests_per_hour: int = 30
+    study_start: datetime | None = None
+    study_compressed: bool = False
+    study_instrument: StudyInstrument | None = None
 
     @model_validator(mode="after")
     def validate_configuration(self):
+        if self.study_start is not None:
+            if self.study_start.tzinfo is None:
+                raise ValueError("STUDY_START requires a timezone offset")
+            if self.ai_provider != "mock":
+                raise ValueError("The synthetic study requires the mock provider")
+            if len(self.protocol_version) > 80 or not self.protocol_version:
+                raise ValueError("Study protocol versions must be 1–80 characters")
+            self.study_start = self.study_start.astimezone(UTC)
         if self.ai_provider == "gemini" and (
             not self.gemini_api_key.get_secret_value() or not self.gemini_model.strip()
         ):

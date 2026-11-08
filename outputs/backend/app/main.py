@@ -4,6 +4,7 @@ import json
 import re
 import time
 from contextlib import asynccontextmanager, contextmanager
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -23,6 +24,7 @@ from .ai import (
     GeminiProvider,
     MockProvider,
 )
+from .analysis_export import analysis_export
 from .config import Settings
 from .db import (
     AIJob,
@@ -30,6 +32,7 @@ from .db import (
     LoginAccount,
     Participant,
     Record,
+    StudyProtocol,
     TaskRow,
     database,
     now_iso,
@@ -47,18 +50,46 @@ from .schemas import (
     RefineRequest,
     Task,
 )
+from .study import install_study, windows
 
 
 def fail(status, code, message):
     raise HTTPException(status, detail={"code": code, "message": message})
 
 
-def create_app(settings: Settings | None = None, provider=None):
+def create_app(settings: Settings | None = None, provider=None, *, clock=None):
     settings = settings or Settings()
     engine, factory = database(settings.database_url)
     provider = provider or (
         GeminiProvider(settings) if settings.ai_provider == "gemini" else MockProvider()
     )
+    clock = clock or (lambda: datetime.now(UTC))
+    ai_provenance = {
+        "provider": provider.name,
+        "model": provider.model,
+        "promptVersion": PROMPT_VERSION,
+        "taskSupportVersion": TASK_SUPPORT_VERSION,
+        "languageVersion": LANGUAGE_VERSION,
+        "protocolVersion": settings.protocol_version,
+    }
+    if settings.study_start is not None:
+        if provider.name != "mock":
+            raise ValueError("Study rehearsals require a mock provider")
+        configuration = {
+            **ai_provenance,
+            "windows": {
+                condition: list(windows(
+                    settings.study_start, settings.study_compressed, condition, settings.study_instrument
+                ))
+                for condition in ("selfAgent", "friendAgent", "standardControl")
+            },
+        }
+        with transaction(factory) as session:
+            pinned = session.get(StudyProtocol, settings.protocol_version)
+            if pinned is None:
+                session.add(StudyProtocol(version=settings.protocol_version, configuration=configuration))
+            elif pinned.configuration != configuration:
+                raise ValueError("Study configuration changed. Use a new protocol version")
     # One local worker. Database CAS and unique keys remain the final write guard.
     ai_lock = asyncio.Lock()
 
@@ -197,6 +228,8 @@ def create_app(settings: Settings | None = None, provider=None):
         if not row or (row.deleted and not include_deleted):
             fail(404, "not_found", "Task not found")
         return row
+
+    install_study(app, settings, enrolled, owned_transaction, fail, clock)
 
     def audit(session, p, kind, task_id="", **details):
         session.add(
@@ -346,7 +379,7 @@ def create_app(settings: Settings | None = None, provider=None):
         async with ai_lock:
             # Authentication may have expired/revoked while this request queued.
             current_participant(p)
-            with transaction(factory) as session:
+            with owned_transaction(p) as session:
                 existing = session.scalar(
                     select(AIJob).where(AIJob.participant_id == p.id, AIJob.request_id == key)
                 )
@@ -380,6 +413,12 @@ def create_app(settings: Settings | None = None, provider=None):
                         created_at=time.time(),
                     )
                 )
+                task_id = payload.get("task_id") or (payload.get("task") or {}).get("id")
+                session.add(Record(
+                    participant_id=p.id, kind="ai_attempt", record_id=key,
+                    data={**ai_provenance, "taskId": task_id, "language": payload.get("language"),
+                          "taskVersion": (payload.get("task") or {}).get("version")},
+                ))
             try:
                 result = await asyncio.wait_for(work(key), timeout=30)
             except (AIUnavailable, TimeoutError) as error:
@@ -558,6 +597,7 @@ def create_app(settings: Settings | None = None, provider=None):
             data = {
                 **fields,
                 "mode": body.mode,
+                "origin": "user_requested",
                 "suggestionId": key,
                 "taskId": body.task.id,
                 "taskVersion": body.task.version,
@@ -596,6 +636,10 @@ def create_app(settings: Settings | None = None, provider=None):
                 )
                 .with_for_update()
             )
+            if proposal and proposal.data["status"] == "accepted" and (
+                proposal.data.get("approval") == body.model_dump(mode="json")
+            ):
+                return proposal.data["acceptedTask"]
             if not proposal or proposal.data["status"] != "proposed":
                 fail(409, "proposal_unavailable", "Suggestion no longer available")
             claimed = session.execute(
@@ -631,6 +675,13 @@ def create_app(settings: Settings | None = None, provider=None):
                 "status": "accepted",
                 "acceptedAt": now_iso(),
                 "acceptedTask": saved,
+                "approval": body.model_dump(mode="json"),
+                "editedBeforeAcceptance": (
+                    changes != (
+                        {k: v for k, v in data["correction"].items() if k != "reason"}
+                        if correction_mode else {"subtasks": data["subtasks"]}
+                    )
+                ),
             }
             audit(
                 session,
@@ -638,6 +689,8 @@ def create_app(settings: Settings | None = None, provider=None):
                 "correction_accepted" if correction_mode else "refinement_accepted",
                 data["taskId"],
                 suggestionId=suggestion_id,
+                originalVersion=data["taskVersion"],
+                appliedVersion=saved["version"],
             )
             return saved
 
@@ -653,6 +706,8 @@ def create_app(settings: Settings | None = None, provider=None):
                 )
                 .with_for_update()
             )
+            if row and row.data["status"] == "rejected":
+                return {"rejected": True}
             if not row or row.data["status"] != "proposed":
                 fail(409, "proposal_unavailable", "Suggestion no longer available")
             claimed = session.execute(
@@ -883,6 +938,11 @@ def create_app(settings: Settings | None = None, provider=None):
             "scope": "development_database_only",
             "backupsErased": False,
         }
+
+    @app.get("/api/analysis-export")
+    def export_analysis(p: Participant = Depends(enrolled)):
+        with owned_transaction(p) as session:
+            return analysis_export(session, p, settings, clock)
 
     @app.get("/api/export")
     def export(p: Participant = Depends(enrolled)):

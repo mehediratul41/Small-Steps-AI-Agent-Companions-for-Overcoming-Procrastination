@@ -97,6 +97,12 @@ class SchemaRevision(Base):
     applied_at: Mapped[str] = mapped_column(String(50), default=now_iso)
 
 
+class StudyProtocol(Base):
+    __tablename__ = "study_protocols"
+    version: Mapped[str] = mapped_column(String(100), primary_key=True)
+    configuration: Mapped[dict] = mapped_column(JSON)
+
+
 def database(url: str):
     if url.startswith("sqlite:///./"):
         Path(url.removeprefix("sqlite:///./")).parent.mkdir(parents=True, exist_ok=True)

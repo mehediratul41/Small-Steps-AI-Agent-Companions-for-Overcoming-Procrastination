@@ -187,7 +187,9 @@ class DemoDataScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             Text(
               state.connected
-                  ? context.l10n.copyRetrievesTheCompleteServerExport_08b93d
+                  ? (context.isJapanese
+                        ? '研究用エクスポートには会話やタスクの本文を含めません。未同期データは件数で示します。'
+                        : 'The analysis export omits conversation and task text. Unsynced records are reported as counts.')
                   : context.l10n.theExportIncludesLocalTaskText_7ad752,
             ),
             const SizedBox(height: 16),
@@ -198,7 +200,7 @@ class DemoDataScreen extends ConsumerWidget {
                       ? const JsonEncoder.withIndent('  ').convert(
                           await ref
                               .read(appProvider.notifier)
-                              .exportServerData(),
+                              .exportAnalysisData(),
                         )
                       : export;
                   await Clipboard.setData(ClipboardData(text: text));
@@ -218,7 +220,9 @@ class DemoDataScreen extends ConsumerWidget {
               icon: const Icon(Icons.copy),
               label: Text(
                 state.connected
-                    ? context.l10n.copyCompleteServerExport_db2f88
+                    ? (context.isJapanese
+                          ? '研究用JSONをコピー'
+                          : 'Copy analysis JSON')
                     : context.l10n.copyDemoJson_fc2b92,
               ),
             ),

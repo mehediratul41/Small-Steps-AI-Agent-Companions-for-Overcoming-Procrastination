@@ -553,6 +553,28 @@ class ApiResearchRepository implements ResearchRepository {
   Future<Map<String, dynamic>> snapshot() => _request(
     () async => Map<String, dynamic>.from((await dio.get('/api/state')).data),
   );
+  Future<Map<String, dynamic>> studySchedule() => _request(
+    () async =>
+        Map<String, dynamic>.from((await dio.get('/api/study')).data as Map),
+  );
+  Future<void> offerStudyWindow(String window, String protocol) =>
+      _request(() async {
+        await dio.post(
+          '/api/study/$window/offer',
+          queryParameters: {'protocol_version': protocol},
+        );
+      });
+  Future<void> sendStudyResponse(
+    String window,
+    Map<String, dynamic> response,
+  ) => _request(() async {
+    await dio.post('/api/study/$window/response', data: response);
+  });
+  Future<Map<String, dynamic>> analysisExport() => _request(
+    () async => Map<String, dynamic>.from(
+      (await dio.get('/api/analysis-export')).data as Map,
+    ),
+  );
   Future<Map<String, dynamic>> exportData() => _request(() async {
     final value = Map<String, dynamic>.from(
       (await dio.get('/api/export')).data,

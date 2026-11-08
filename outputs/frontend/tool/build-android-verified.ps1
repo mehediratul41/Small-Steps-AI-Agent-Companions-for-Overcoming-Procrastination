@@ -1,7 +1,7 @@
 # Windows workaround: Gradle's captured Flutter child crashes with 0xC0000008
 # on this host. Compile Flutter in the terminal first, then package those exact
 # verified assets with Gradle. No compilation errors are ignored.
-param([switch]$Online)
+param([switch]$Online, [switch]$StudyRehearsal)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $stateRoot = Join-Path $projectRoot '.tool-state'
@@ -38,6 +38,10 @@ try {
     $intermediate = Join-Path $projectRoot 'build/app/intermediates/flutter/debug'
     Write-Host 'Compiling current Flutter debug sources...' -ForegroundColor Cyan
     $compileArguments = @('assemble','--no-version-check','--depfile',"$intermediate/flutter_build.d",'--output',$intermediate,'-dTargetFile=lib/main.dart','-dTargetPlatform=android','-dBuildMode=debug','-dTrackWidgetCreation=true','-dAndroidArchs=android-arm android-arm64 android-x64','-dMinSdkVersion=24','debug_android_application')
+    if ($StudyRehearsal) {
+        $studyDefine = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('DEV_STUDY_REHEARSAL=true'))
+        $compileArguments += "-dDartDefines=$studyDefine"
+    }
     & (Join-Path $PSScriptRoot 'flutter.ps1') @compileArguments
     if ($LASTEXITCODE -ne 0) {
         Write-Host 'Flutter launcher failed. Retrying the same compiler through the installed Dart SDK...' -ForegroundColor Yellow
@@ -65,9 +69,10 @@ try {
     } finally { $zip.Dispose() }
     if ($packedHash -ne (Get-FileHash -LiteralPath $kernel -Algorithm SHA256).Hash) { throw 'Packaged kernel differs from the compiled sources.' }
     if ($sourceBefore -ne (Get-SourceDigest)) { throw 'Sources changed during the build. Rebuild before distribution.' }
-    $delivery = Join-Path $projectRoot 'SmallSteps-debug.apk'
+    $delivery = Join-Path $projectRoot $(if ($StudyRehearsal) { 'SmallSteps-study-rehearsal.apk' } else { 'SmallSteps-debug.apk' })
     Copy-Item -LiteralPath $apk -Destination $delivery -Force
     $receipt = @{builtAtUtc=[DateTime]::UtcNow.ToString('o'); sourceSha256=$sourceBefore; apkSha256=(Get-FileHash -LiteralPath $delivery -Algorithm SHA256).Hash; kernelSha256=$packedHash; mode='debug'; method='terminal Flutter assemble, then Gradle packaging'; minSdk=24}
+    $receipt.studyRehearsal = [bool]$StudyRehearsal
     $receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stateRoot 'verified-android-build.json') -Encoding UTF8
     Write-Host "SUCCESS: $delivery" -ForegroundColor Green
     Write-Host "SHA256: $($receipt.apkSha256)"
