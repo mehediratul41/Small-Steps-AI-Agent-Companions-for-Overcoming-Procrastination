@@ -1,0 +1,19 @@
+Use my existing Interim_2026 presentation and the attached SYSTEM_PROGRESS_BRIEF.md to integrate two concise slides about my Small Steps system progress and next steps.
+
+Read the brief as factual reference material. Preserve the research question, existing narrative and three conditions. Do not invent implementation, participant results, model quality, study approval or dates.
+
+Replace original slide 20 with two slides:
+1. “Small Steps now connects task support to research records” — show Flutter -> FastAPI -> PostgreSQL, with Gemini connected to FastAPI, and three short capability cards for task support, account separation and research trace.
+2. “The next step is a protocol-reviewed pilot” — show synthetic rehearsal -> protocol review -> pilot -> proposed four-week three-condition evaluation. Clearly distinguish implemented, next and planned work.
+
+Keep the original slides 1–19 and 21–23 in order and renumber the deck. Match its white/teal/navy style, rounded mint/lavender cards, English headlines, Japanese subtitles and footer. Review the supplied draft Japanese wording. Use editable shapes and text, generous spacing, and approximately 40 seconds of speaker notes for each new slide. Keep software test counts in speaker notes rather than crowding the slides.
+
+Explain the research relevance: the system links support decisions to self-reported task behavior and separately collected psychological responses. It does not prove a causal benefit. Standard-control has no AI, and normal participants cannot switch assignments. Teacher-Agent from the related paper is not Friend-Agent.
+
+Important distinctions: current scheduled study rehearsal uses a MOCK provider and synthetic placeholder instruments. Separate development integration supports Gemini. Proactive correction is disabled. No participant effects, physical reminder delivery or iOS build are established by this brief.
+
+If using FIGMA_DESIGN_REFERENCE.png, label it “Figma design reference · illustrative values” directly beside the image. Its 9 tasks, 74% figure, chart and pattern statement are not experimental results. Do not fabricate an app screenshot. Use the architecture diagram instead if space is tight.
+
+The dates and test counts in the brief are historical evidence, not checks you ran. Preserve the tentative status of the original research timeline. If any claim conflicts with the existing slides, explain the conflict briefly rather than silently inventing a resolution.
+
+Deliver the revised editable PPTX and matching PDF if the editable original is available in this conversation. Render and inspect the new slides before delivery. If only the PDF is accessible, create a separate editable two-slide PPTX and PDF insert; do not claim to have edited the original PPTX. Also provide final slide text and notes. Do not rewrite unrelated slides. Offer the one-slide alternative only if the presentation time requires it.
