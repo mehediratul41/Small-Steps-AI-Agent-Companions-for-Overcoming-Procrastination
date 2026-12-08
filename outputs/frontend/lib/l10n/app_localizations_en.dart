@@ -2450,4 +2450,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get msgTaskSupportSource =>
       'Task-based suggestion · review before changing.';
+
+  @override
+  String get dailyStreak => 'Daily streak';
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import '../app/state.dart';
+import '../app/streak.dart';
 import 'support_feedback.dart';
 import '../app/theme.dart';
 import '../shared/widgets.dart';
@@ -32,6 +33,7 @@ class InsightsScreen extends ConsumerWidget {
     final taskStarts = state.events
         .where((e) => e.kind == 'task_started' && !e.at.isBefore(days.first))
         .length;
+    final streak = currentDailyStreak(state.events, today: now);
     final counts = days
         .map(
           (d) => state.events
@@ -102,6 +104,19 @@ class InsightsScreen extends ConsumerWidget {
                       ),
                       Text(
                         context.l10n.reportedTaskStarts_56b2db,
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.l10n.value_114413(streak.toString()),
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                      Text(
+                        context.l10n.dailyStreak,
                         style: TextStyle(fontSize: 12),
                       ),
                     ],

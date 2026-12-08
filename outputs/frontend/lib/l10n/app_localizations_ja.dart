@@ -2356,4 +2356,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get msgTaskSupportSource => 'タスク情報に基づく提案です。変更前に確認できます。';
+
+  @override
+  String get dailyStreak => '連続記録';
 }

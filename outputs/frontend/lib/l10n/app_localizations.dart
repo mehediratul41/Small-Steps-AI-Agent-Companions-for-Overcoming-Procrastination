@@ -4315,6 +4315,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Task-based suggestion · review before changing.'**
   String get msgTaskSupportSource;
+
+  /// No description provided for @dailyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily streak'**
+  String get dailyStreak;
 }
 
 class _AppLocalizationsDelegate

@@ -702,5 +702,6 @@
   "msgCancelled": "再試行を取り消しました・メッセージは保持されています",
   "msgDraft": "下書き",
   "msgSignInRequired": "再ログインが必要です",
-  "msgTaskSupportSource": "タスク情報に基づく提案です。変更前に確認できます。"
+  "msgTaskSupportSource": "タスク情報に基づく提案です。変更前に確認できます。",
+  "dailyStreak": "連続記録"
 }

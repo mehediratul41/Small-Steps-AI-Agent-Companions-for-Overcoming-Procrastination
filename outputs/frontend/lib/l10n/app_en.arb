@@ -1134,5 +1134,6 @@
   "msgCancelled": "Retry cancelled · message retained",
   "msgDraft": "Draft",
   "msgSignInRequired": "Sign-in required",
-  "msgTaskSupportSource": "Task-based suggestion · review before changing."
+  "msgTaskSupportSource": "Task-based suggestion · review before changing.",
+  "dailyStreak": "Daily streak"
 }
