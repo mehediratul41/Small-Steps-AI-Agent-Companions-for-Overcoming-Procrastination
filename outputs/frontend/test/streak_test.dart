@@ -20,4 +20,12 @@ void main() {
       0,
     );
   });
+
+  test('finds the longest explicit task-start run', () {
+    final events = [
+      for (final day in [8, 7, 6, 3])
+        BehaviorEvent('task_started', '$day', DateTime(2026, 12, day)),
+    ];
+    expect(longestDailyStreak(events), 3);
+  });
 }

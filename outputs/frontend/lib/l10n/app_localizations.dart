@@ -4321,6 +4321,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily streak'**
   String get dailyStreak;
+
+  /// No description provided for @bestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {count} days'**
+  String bestStreak(Object count);
 }
 
 class _AppLocalizationsDelegate

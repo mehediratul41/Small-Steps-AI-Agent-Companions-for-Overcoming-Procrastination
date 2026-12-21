@@ -1135,5 +1135,6 @@
   "msgDraft": "Draft",
   "msgSignInRequired": "Sign-in required",
   "msgTaskSupportSource": "Task-based suggestion · review before changing.",
-  "dailyStreak": "Daily streak"
+  "dailyStreak": "Daily streak",
+  "bestStreak": "Best: {count} days"
 }

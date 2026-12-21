@@ -34,6 +34,7 @@ class InsightsScreen extends ConsumerWidget {
         .where((e) => e.kind == 'task_started' && !e.at.isBefore(days.first))
         .length;
     final streak = currentDailyStreak(state.events, today: now);
+    final bestStreak = longestDailyStreak(state.events);
     final counts = days
         .map(
           (d) => state.events
@@ -118,6 +119,10 @@ class InsightsScreen extends ConsumerWidget {
                       Text(
                         context.l10n.dailyStreak,
                         style: TextStyle(fontSize: 12),
+                      ),
+                      Text(
+                        context.l10n.bestStreak(bestStreak.toString()),
+                        style: TextStyle(fontSize: 11),
                       ),
                     ],
                   ),

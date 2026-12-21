@@ -2359,4 +2359,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dailyStreak => '連続記録';
+
+  @override
+  String bestStreak(Object count) {
+    return '最高: $count日';
+  }
 }
