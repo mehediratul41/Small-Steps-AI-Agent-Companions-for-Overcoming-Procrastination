@@ -14,6 +14,13 @@ int currentDailyStreak(Iterable<BehaviorEvent> events, {DateTime? today}) {
   return streak;
 }
 
+int reportedStartDaysLastWeek(Iterable<BehaviorEvent> events, DateTime now) {
+  final days = _taskStartDays(events.where((e) => !e.at.isAfter(now)));
+  final local = now.toLocal();
+  final first = DateTime(local.year, local.month, local.day - 6);
+  return days.where((day) => !day.isBefore(first)).length;
+}
+
 int longestDailyStreak(Iterable<BehaviorEvent> events) {
   final days = _taskStartDays(events);
   var best = 0;

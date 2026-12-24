@@ -2361,6 +2361,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dailyStreak => '連続記録';
 
   @override
+  String reportedStartDays(Object count) {
+    return 'タスクの開始を報告した日数：7日中$count日';
+  }
+
+  @override
   String bestStreak(Object count) {
     return '最高: $count日';
   }

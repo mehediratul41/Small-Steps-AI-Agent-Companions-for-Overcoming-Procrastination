@@ -4322,6 +4322,12 @@ abstract class AppLocalizations {
   /// **'Daily streak'**
   String get dailyStreak;
 
+  /// No description provided for @reportedStartDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with a reported task start: {count} of 7'**
+  String reportedStartDays(Object count);
+
   /// No description provided for @bestStreak.
   ///
   /// In en, this message translates to:

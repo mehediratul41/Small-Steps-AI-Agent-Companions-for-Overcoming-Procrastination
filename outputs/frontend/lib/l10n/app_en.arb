@@ -1136,5 +1136,6 @@
   "msgSignInRequired": "Sign-in required",
   "msgTaskSupportSource": "Task-based suggestion · review before changing.",
   "dailyStreak": "Daily streak",
+  "reportedStartDays": "Days with a reported task start: {count} of 7",
   "bestStreak": "Best: {count} days"
 }

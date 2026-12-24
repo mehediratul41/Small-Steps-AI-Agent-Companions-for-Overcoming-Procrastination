@@ -128,6 +128,12 @@ class InsightsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 16),
+              Text(
+                context.l10n.reportedStartDays(
+                  reportedStartDaysLastWeek(state.events, now),
+                ),
+              ),
               const SizedBox(height: 24),
               SizedBox(
                 height: 106,

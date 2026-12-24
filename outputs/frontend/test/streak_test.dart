@@ -3,6 +3,19 @@ import 'package:small_steps/app/streak.dart';
 import 'package:small_steps/data/models.dart';
 
 void main() {
+  test('counts distinct reported start days across the year boundary', () {
+    final now = DateTime(2027, 1, 3, 12);
+    final events = [
+      for (final day in [27, 28, 28, 31])
+        BehaviorEvent('task_started', 'task', DateTime(2026, 12, day)),
+      BehaviorEvent('focus_started', 'timer', DateTime(2027, 1, 1)),
+      BehaviorEvent('task_started', 'today', now.toUtc()),
+      BehaviorEvent('task_started', 'future', DateTime(2027, 1, 4)),
+    ];
+    expect(reportedStartDaysLastWeek(events, now), 3);
+    expect(reportedStartDaysLastWeek([], now), 0);
+  });
+
   test('counts consecutive explicit task-start days', () {
     final events = [
       BehaviorEvent('task_started', 'today', DateTime(2026, 12, 8, 9)),

@@ -2455,6 +2455,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyStreak => 'Daily streak';
 
   @override
+  String reportedStartDays(Object count) {
+    return 'Days with a reported task start: $count of 7';
+  }
+
+  @override
   String bestStreak(Object count) {
     return 'Best: $count days';
   }

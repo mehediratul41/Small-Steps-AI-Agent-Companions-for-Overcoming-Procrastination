@@ -704,5 +704,6 @@
   "msgSignInRequired": "再ログインが必要です",
   "msgTaskSupportSource": "タスク情報に基づく提案です。変更前に確認できます。",
   "dailyStreak": "連続記録",
+  "reportedStartDays": "タスクの開始を報告した日数：7日中{count}日",
   "bestStreak": "最高: {count}日"
 }
